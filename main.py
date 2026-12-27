@@ -1,18 +1,24 @@
 # my expense tracker
-
 total = 0
+amounts = []
 budget = 800
 
-for n in range(3):
+while True:                       #for n in range(3):
     item = input("Item:").strip().title()  # input always return Str --- chaining is happening
+    if item == "Done":
+        break
+    if item == "":
+        continue
     # item = item[0:3]
     amount = float(input("Amount:"))
     total += amount
+    amounts.append(amount)
     print(f"{item[0:3]:<10}Rs{amount:.2f}")  #<10 make this at least 10 wide text on left, .2f means 2 decimal points
-
-
     if total >= budget:
         print("Over budget")
     elif total >= budget * 0.8:
         print("Close to Budget")
 print(f"Total     Rs{total:.2f}")
+if amounts:
+    print(f"Biggest     Rs{max(amounts):.2f}")
+    print(f"Average     Rs{sum(amounts)/len(amounts):.2f}")
