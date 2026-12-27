@@ -21,4 +21,4 @@ while True:                       #for n in range(3):
 print(f"Total     Rs{total:.2f}")
 if amounts:
     print(f"Biggest     Rs{max(amounts):.2f}")
-    print(f"Average     Rs{sum(amounts)/len(amounts):.2f}")
+    print(f"Average     Rs{sum(amounts)/len(amounts):.2f} ")
