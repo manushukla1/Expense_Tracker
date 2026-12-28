@@ -1,9 +1,8 @@
 # my expense tracker
 Categories = ("Food", "Travel", "Fun", "other")
 total = 0
-items =[]
+expenses = []
 used = set()
-amounts = []
 budget = 800
 
 while True:                       #for n in  range(3):
@@ -19,19 +18,18 @@ while True:                       #for n in  range(3):
         category = "other"
     used.add(category)
     total += amount
-    items.append(item)
-    amounts.append(amount)
+    expense = {"item":item, "amount":amount, "category":category}
+    expenses.append(expense)
     print(f"{item[0:3]:<10}Rs{amount:.2f}   {category}")  #<10 make this at least 10 wide text on left, .2f means 2 decimal points
     if total >= budget:
         print("Over budget")
     elif total >= budget * 0.8:
         print("Close to Budget")
 print("---Expenses---")
-for item , amount in zip(items , amounts):
-    print(f"{item[0:3]:<10}  Rs{amount:.2f}")
+for expense in expenses:
+    print(f"{expense['item']:<10}Rs{expense['amount']:.2f} {expense['category']}")
 print(f"Total       Rs{total:.2f}")
-if amounts:
-    print(f"Biggest     Rs{max(amounts):.2f}")
-    print(f"Average     Rs{sum(amounts)/len(amounts):.2f} ")
-    print("Categories Used:", ", ".join(sorted(used)))
-    print("Categories Unused:", ",".join(sorted(set(Categories) - used)))
+if expenses:
+    print(f"Average     Rs{(total)/len(expenses):.2f} ")
+    # print("Categories Used:", ", ".join(sorted(used)))
+    # print("Categories Unused:", ",".join(sorted(set(Categories) - used)))
