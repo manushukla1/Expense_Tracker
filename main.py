@@ -34,3 +34,4 @@ if amounts:
     print(f"Biggest     Rs{max(amounts):.2f}")
     print(f"Average     Rs{sum(amounts)/len(amounts):.2f} ")
     print("Categories Used:", ", ".join(sorted(used)))
+    print("Categories Unused:", ",".join(sorted(set(Categories) - used)))
