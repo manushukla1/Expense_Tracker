@@ -1,9 +1,12 @@
 # my expense tracker
+Categories = ("Food", "Travel", "Fun", "other")
 total = 0
+items =[]
+used = set()
 amounts = []
 budget = 800
 
-while True:                       #for n in range(3):
+while True:                       #for n in  range(3):
     item = input("Item:").strip().title()  # input always return Str --- chaining is happening
     if item == "Done":
         break
@@ -11,14 +14,23 @@ while True:                       #for n in range(3):
         continue
     # item = item[0:3]
     amount = float(input("Amount:"))
+    category = input("Category:").strip().title()
+    if category not in Categories:
+        category = "other"
+    used.add(category)
     total += amount
+    items.append(item)
     amounts.append(amount)
-    print(f"{item[0:3]:<10}Rs{amount:.2f}")  #<10 make this at least 10 wide text on left, .2f means 2 decimal points
+    print(f"{item[0:3]:<10}Rs{amount:.2f}   {category}")  #<10 make this at least 10 wide text on left, .2f means 2 decimal points
     if total >= budget:
         print("Over budget")
     elif total >= budget * 0.8:
         print("Close to Budget")
-print(f"Total     Rs{total:.2f}")
+print("---Expenses---")
+for item , amount in zip(items , amounts):
+    print(f"{item[0:3]:<10}  Rs{amount:.2f}")
+print(f"Total       Rs{total:.2f}")
 if amounts:
     print(f"Biggest     Rs{max(amounts):.2f}")
     print(f"Average     Rs{sum(amounts)/len(amounts):.2f} ")
+    print("Categories Used:", ", ".join(sorted(used)))
