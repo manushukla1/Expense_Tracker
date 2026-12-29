@@ -2,7 +2,8 @@
 Categories = ("Food", "Travel", "Fun", "other")
 total = 0
 expenses = []
-used = set()
+Category_Count = {}
+spent = {}
 budget = 800
 
 while True:                       #for n in  range(3):
@@ -16,7 +17,7 @@ while True:                       #for n in  range(3):
     category = input("Category:").strip().title()
     if category not in Categories:
         category = "other"
-    used.add(category)
+    spent[category] = spent.get(category, 0) + amount
     total += amount
     expense = {"item":item, "amount":amount, "category":category}
     expenses.append(expense)
@@ -33,3 +34,13 @@ if expenses:
     print(f"Average     Rs{(total)/len(expenses):.2f} ")
     # print("Categories Used:", ", ".join(sorted(used)))
     # print("Categories Unused:", ",".join(sorted(set(Categories) - used)))
+    print("---By category---")
+    for category , value  in spent.items():
+        print(f"{category:<10}Rs{value:.2f}")
+    print("---By category count---")
+    for expense in expenses:
+        category = expense['category']
+        Category_Count[category] = Category_Count.get(category, 0) + 1
+    print(Category_Count)
+
+
