@@ -5,7 +5,12 @@ expenses = []
 Category_Count = {}
 spent = {}
 budget = 800
-
+def get_rates (currency):
+    """Return what 1 rupess is in that currency"""
+    rates = {"USD" : 0.12, "EUR" : 0.01}
+    return rates[currency]
+def convert (amount, currency= "USD"):
+    return amount * get_rates(currency)
 while True:                       #for n in  range(3):
     item = input("Item:").strip().title()  # input always return Str --- chaining is happening
     if item == "Done":
@@ -30,6 +35,7 @@ print("---Expenses---")
 for expense in expenses:
     print(f"{expense['item']:<10}Rs{expense['amount']:.2f} {expense['category']}")
 print(f"Total       Rs{total:.2f}")
+print(f"In USD      ${convert(total):.2f}")
 if expenses:
     amount = [expense["amount"] for expense in expenses]
     over_100 = [expense["category"] for expense in expenses if expense["amount"] > 100]
@@ -52,5 +58,6 @@ word = "Expense" if len(picked) == 1 else "Expenses"
 print(f"--- {show:<10}:{len(picked):<10} {word}---")
 for expense in picked:
     print(f"{expense['item']:<10}Rs{expense['amount']:.2f}")
-
+only_food = {expense["item"]:expense["amount"] for expense in expenses if expense["category"] == "Food"}
+print(only_food)
 

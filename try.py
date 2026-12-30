@@ -57,7 +57,7 @@ for n , name in enumerate(names , start=1): # if start is not set then it will s
 #
 # items = ["Lunch", "Movie", "Groceries", "Chai"]
 # items.sort()
-# print(items)
+#  print(items)
 # items = sorted(items)
 # print(", ".join(items))
 
