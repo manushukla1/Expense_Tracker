@@ -5,6 +5,8 @@ expenses = []
 Category_Count = {}
 spent = {}
 budget = 800
+def average(amount):
+    return total / len(expenses)
 def get_rates (currency):
     """Return what 1 rupess is in that currency"""
     rates = {"USD" : 0.12, "EUR" : 0.01}
@@ -46,11 +48,16 @@ print(f"Total       Rs{total:.2f}")
 print(f"In USD      ${convert(total):.2f}")
 print(f"In EUR      ${convert(total,"EUR"):.2f}")
 if expenses:
-    amount = [expense["amount"] for expense in expenses]
+    biggest = max(expenses, key = lambda expense : expense["amount"])
     over_100 = [expense["category"] for expense in expenses if expense["amount"] > 100]
     print(over_100)
     print(f"Average     Rs{(total)/len(expenses):.2f} ")
-    print(f"Biggest     Rs{max(amount):.2f}")
+    print(f"Biggest     Rs{biggest['amount']:.2f}  {biggest['item']}")
+
+    print("---Top 3---")
+    top = sorted(expenses, key = lambda expense : expense["amount"])[:3]
+    for expense in top:
+        print(f"{expense['item']:<10}Rs{expense['amount']:.2f}")
     # print("Categories Used:", ", ".join(sorted(used)))
     # print("Categories Unused:", ",".join(sorted(set(Categories) - used)))
     print("---By category---")
@@ -66,6 +73,8 @@ while True:
     if show == "Done":
         break
     show_category(show)
+average_amount =  [ expense["amount"] for expense in expenses]
+print(average(average_amount))
 # picked = [expense for expense in expenses if expense["category"] == show]
 # word = "Expense" if len(picked) == 1 else "Expenses"
 # print(f"--- {show:<10}:{len(picked):<10} {word}---")

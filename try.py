@@ -139,10 +139,45 @@ names = ["Lunch", "Movies","Groceries"]
 #     return fields
 # print(make_expense(item = "Lunch", amount = 150))
 
-def countdown(n):
-    if n == 0:
-        print("go!")
-        return
-    print(n)
-    countdown(n-1)
-countdown(3)
+# def countdown(n):
+#     if n == 0:
+#         print("go!")
+#         return
+#     print(n)
+#     countdown(n-1)
+# countdown(3)
+
+
+records = [
+    {"item": "Lunch", "amount": 150},
+    {"item": "Movie", "amount": 500},
+    {"item": "Chai", "amount": 20},
+]
+
+
+# # Function to extract amount from each dictionary
+# def amount_of(expense):
+#     return expense["amount"]
+
+
+# Sort records based on amount (ascending order)
+# for expense in sorted(records, key=amount_of):     ## always remember key is for sorting bro this is important key ke base pe hi sort hoga
+#     print(expense["item"], expense["amount"])
+
+# for expense in sorted(records , key= lambda expense : expense["amount"], reverse = True)[:2]:  # keeping ony two sliced  first it will give amount then sorted and reversed then sliced
+#     print(expense["item"],expense["amount"])
+
+# biggest = max(records, key = lambda expense : expense["amount"])
+# print(biggest)
+# print(min(records, key = lambda expense : expense["amount"]))
+
+
+records = [
+    {"item": "Lunch", "amount": 150, "category": "Food"},
+    {"item": "Movie", "amount": 500, "category": "Fun"},
+    {"item": "Chai", "amount": 20, "category": "Food"},
+    {"item": "Groceries", "amount": 200, "category": "Food"},
+]
+
+for expense in sorted(records, key=lambda expense: (expense["category"], -expense["amount"])):
+    print(expense["category"], expense["item"])
