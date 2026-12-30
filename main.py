@@ -31,7 +31,11 @@ for expense in expenses:
     print(f"{expense['item']:<10}Rs{expense['amount']:.2f} {expense['category']}")
 print(f"Total       Rs{total:.2f}")
 if expenses:
+    amount = [expense["amount"] for expense in expenses]
+    over_100 = [expense["category"] for expense in expenses if expense["amount"] > 100]
+    print(over_100)
     print(f"Average     Rs{(total)/len(expenses):.2f} ")
+    print(f"Biggest     Rs{max(amount):.2f}")
     # print("Categories Used:", ", ".join(sorted(used)))
     # print("Categories Unused:", ",".join(sorted(set(Categories) - used)))
     print("---By category---")
@@ -42,5 +46,11 @@ if expenses:
         category = expense['category']
         Category_Count[category] = Category_Count.get(category, 0) + 1
     print(Category_Count)
+show = input("Show category:").strip().title()
+picked = [expense for expense in expenses if expense["category"] == show]
+word = "Expense" if len(picked) == 1 else "Expenses"
+print(f"--- {show:<10}:{len(picked):<10} {word}---")
+for expense in picked:
+    print(f"{expense['item']:<10}Rs{expense['amount']:.2f}")
 
 
