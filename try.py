@@ -42,9 +42,9 @@ names = ["Lunch", "Movies","Groceries"]
 # # #      print(n , name )
 # # #      n +=1
 # #
-for n , name in enumerate(names , start=1): # if start is not set then it will start from 0
-    print(n , name)
-#
+# for n , name in enumerate(names , start=1): # if start is not set then it will start from 0
+#     print(n , name)
+# #
 #
 # # zip() function()
 #
@@ -111,3 +111,38 @@ for n , name in enumerate(names , start=1): # if start is not set then it will s
 # with_fee = {key: value + 10 for key, value in menu.items()}
 # print(with_fee)
 
+
+# functions
+#
+# budget = 800
+# def is_over(spent):
+#     return spent >budget
+# print(is_over(850))
+# def reset():
+#     global budget   # use it rarely
+#     budget = 0   # this will not touch the outside budget cause here it is named inside but if we do global budget
+# reset()
+# print(budget)
+
+
+# def tax(price):
+#     return price * 5/100
+# def with_tax(price):
+#     return price + tax(price)
+# print(with_tax(100))
+
+# def total_of(*amounts):
+#     print(amounts)
+#     return sum(amounts)
+# print(total_of(150,20,500))
+# def make_expense(**fields):
+#     return fields
+# print(make_expense(item = "Lunch", amount = 150))
+
+def countdown(n):
+    if n == 0:
+        print("go!")
+        return
+    print(n)
+    countdown(n-1)
+countdown(3)

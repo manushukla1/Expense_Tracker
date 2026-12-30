@@ -11,6 +11,14 @@ def get_rates (currency):
     return rates[currency]
 def convert (amount, currency= "USD"):
     return amount * get_rates(currency)
+def show_category(category):
+    """print the expenses in one catgeory"""
+    picked = [expense for expense in expenses if expense["category"] == category]
+    word = "expense" if len(picked) == 1 else "expenses"
+    print(f"---{category}: {len(picked)}-{word}---")
+    for expense in picked:
+        print(f"{expense['item']:<10}Rs{expense['amount']:.2f}")
+
 while True:                       #for n in  range(3):
     item = input("Item:").strip().title()  # input always return Str --- chaining is happening
     if item == "Done":
@@ -53,12 +61,16 @@ if expenses:
         category = expense['category']
         Category_Count[category] = Category_Count.get(category, 0) + 1
     print(Category_Count)
-show = input("Show category:").strip().title()
-picked = [expense for expense in expenses if expense["category"] == show]
-word = "Expense" if len(picked) == 1 else "Expenses"
-print(f"--- {show:<10}:{len(picked):<10} {word}---")
-for expense in picked:
-    print(f"{expense['item']:<10}Rs{expense['amount']:.2f}")
-only_food = {expense["item"]:expense["amount"] for expense in expenses if expense["category"] == "Food"}
-print(only_food)
+while True:
+    show = input("Show category:").strip().title()
+    if show == "Done":
+        break
+    show_category(show)
+# picked = [expense for expense in expenses if expense["category"] == show]
+# word = "Expense" if len(picked) == 1 else "Expenses"
+# print(f"--- {show:<10}:{len(picked):<10} {word}---")
+# for expense in picked:
+#     print(f"{expense['item']:<10}Rs{expense['amount']:.2f}")
+# only_food = {expense["item"]:expense["amount"] for expense in expenses if expense["category"] == "Food"}
+# print(only_food)
 
