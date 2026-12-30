@@ -36,6 +36,7 @@ for expense in expenses:
     print(f"{expense['item']:<10}Rs{expense['amount']:.2f} {expense['category']}")
 print(f"Total       Rs{total:.2f}")
 print(f"In USD      ${convert(total):.2f}")
+print(f"In EUR      ${convert(total,"EUR"):.2f}")
 if expenses:
     amount = [expense["amount"] for expense in expenses]
     over_100 = [expense["category"] for expense in expenses if expense["amount"] > 100]
