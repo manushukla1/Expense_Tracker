@@ -218,8 +218,39 @@
 # except ValueError as error:   # except Exception as error - use this indeeeeeeeeeeeed
 #     print("Caught:", error)
 
-from rates import convert
-try :
-    convert(100, "JPY")
-except ValueError as error:
-    print(error)
+# from rates import convert
+# try :
+#     convert(100, "JPY")
+# except ValueError as error:
+# #     print(error)
+#
+# f = open("note.txt","w", encoding="utf-8")  #-------read file
+# f.write("Chai 20\n")
+# f.write("Lunch 150\n")
+# f.close()
+
+# f = open("note.txt", encoding="utf-8")
+# text = f.read()  -- line by line
+# print(text)
+# print(len(f.read()))   # --- 0 1st read all the way to the end the bookmark stays there 2nd red starts at the end - nothing left, open again - a new bookmark
+# f.close()
+
+# print(f.readlines())  # -- another way to read file
+#
+#
+# for line in f:
+#     print(line.strip())  #-- strip() to remove line break and sapce between two lines
+# f.close()
+# with open("note.txt", "a" , encoding="utf-8") as file:
+#     file.write("Auto 80\n")
+# with open("note.txt",  encoding="utf-8") as file:
+#     for line in file:
+# #         print(line.strip())
+# # print(file.closed)
+#
+# with open("data/note.txt", "w", encoding="utf-8") as file:  #-- first you have to make the directory folder if folder not present error will be shown
+#     file.write("Auto 80\n")
+# with open("data/note.txt", "r", encoding="utf-8") as file:
+#     for line in file:
+#         print(line.strip())
+
