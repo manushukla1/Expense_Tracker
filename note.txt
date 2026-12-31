@@ -1,3 +1,0 @@
-Chai 20
-Lunch 150
-Auto 80

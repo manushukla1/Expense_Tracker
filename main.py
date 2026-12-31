@@ -1,7 +1,9 @@
 # my expense tracker
 from rates import convert
 from tracker import Categories , budget , spent , expenses ,add_expense, show_category
-total = 0
+from tracker import load, save
+load()
+total = sum(expense["amount"] for expense in expenses)
 while True:                       #for n in  range(3):
     item = input("Item:").strip().title()  # input always return Str --- chaining is happening
     if item == "Done":
@@ -30,6 +32,7 @@ while True:                       #for n in  range(3):
         print("Over budget")
     elif total >= budget * 0.8:
         print("Close to Budget")
+    save()
 print("---Expenses---")
 for expense in expenses:
     print(f"{expense['date']} {expense['item']:<10}Rs{expense['amount']:.2f} {expense['category']}")
